@@ -1,0 +1,505 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap');
+
+// ─── Mixins & Reset ──────────────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+// ─── Theme tokens (CSS custom properties) ───────────────────────────────────
+.app {
+  // Light theme (default)
+  --bg:            #f8f9fb;
+  --bg2:           #ffffff;
+  --bg3:           #f1f3f7;
+  --border:        #e2e6ef;
+  --border2:       #d0d5e3;
+  --text1:         #0f1117;
+  --text2:         #4a5168;
+  --text3:         #8b93aa;
+
+  --acc-purple:    #6d4fc2;
+  --acc-blue:      #2563eb;
+  --acc-amber:     #b45309;
+
+  --tag-purple-bg: #ede9fb; --tag-purple-txt: #5b3ea8;
+  --tag-blue-bg:   #dbeafe; --tag-blue-txt:   #1d4ed8;
+  --tag-amber-bg:  #fef3c7; --tag-amber-txt:  #92400e;
+
+  --icon-purple-bg: #ede9fb;
+  --icon-blue-bg:   #dbeafe;
+  --icon-amber-bg:  #fef3c7;
+
+  --metric-bg:   #f1f3f7;
+  --pipe-bg:     #ffffff;
+  --toggle-bg:   #f1f3f7;
+
+  // Dark theme override
+  &.dark {
+    --bg:            #0d0f14;
+    --bg2:           #111420;
+    --bg3:           #161925;
+    --border:        #1e2330;
+    --border2:       #2a3050;
+    --text1:         #e8eaf0;
+    --text2:         #7a8399;
+    --text3:         #3a4259;
+
+    --acc-purple:    #a78bfa;
+    --acc-blue:      #60a5fa;
+    --acc-amber:     #fbbf24;
+
+    --tag-purple-bg: #1e1538; --tag-purple-txt: #a78bfa;
+    --tag-blue-bg:   #0e1e38; --tag-blue-txt:   #60a5fa;
+    --tag-amber-bg:  #1c1506; --tag-amber-txt:  #fbbf24;
+
+    --icon-purple-bg: #1e1538;
+    --icon-blue-bg:   #0e1e38;
+    --icon-amber-bg:  #1c1506;
+
+    --metric-bg:   #161925;
+    --pipe-bg:     #111420;
+    --toggle-bg:   #1e2330;
+  }
+}
+
+// ─── App shell ───────────────────────────────────────────────────────────────
+.app {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text1);
+  transition: background .25s, color .25s;
+}
+
+// ─── Navbar ──────────────────────────────────────────────────────────────────
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .85rem 2rem;
+  border-bottom: 0.5px solid var(--border);
+  background: var(--bg2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background .25s, border-color .25s;
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--acc-purple);
+    letter-spacing: .04em;
+    transition: color .25s;
+  }
+
+  .brand-sep {
+    width: 1px;
+    height: 14px;
+    background: var(--border);
+    transition: background .25s;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text3);
+    transition: color .25s;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+
+    a {
+      font-size: 12px;
+      color: var(--text2);
+      text-decoration: none;
+      transition: color .2s;
+      &:hover, &.active { color: var(--text1); }
+    }
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+// ─── Theme toggle button ─────────────────────────────────────────────────────
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border2);
+  background: var(--toggle-bg);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text2);
+  font-family: 'Inter', sans-serif;
+  transition: all .2s;
+
+  &:hover {
+    border-color: var(--acc-purple);
+    color: var(--acc-purple);
+  }
+
+  .toggle-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.btn-nav {
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: 0.5px solid var(--border2);
+  background: transparent;
+  color: var(--text1);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background .2s;
+  &:hover { background: var(--bg3); }
+}
+
+// ─── Hero ────────────────────────────────────────────────────────────────────
+.hero {
+  padding: 3.5rem 2rem 2.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+  animation: fadeUp .5s ease both;
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.2rem;
+
+    .eyebrow-bar {
+      width: 20px;
+      height: 2px;
+      background: var(--acc-purple);
+      border-radius: 2px;
+      transition: background .25s;
+    }
+
+    .eyebrow-txt {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--acc-purple);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: color .25s;
+    }
+  }
+
+  .hero-h1 {
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -.6px;
+    color: var(--text1);
+    max-width: 640px;
+    margin-bottom: .9rem;
+
+    em {
+      font-style: normal;
+      color: var(--acc-purple);
+      transition: color .25s;
+    }
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: var(--text2);
+    max-width: 560px;
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 1.8rem;
+    transition: color .25s;
+
+    strong {
+      color: var(--text1);
+      font-weight: 400;
+      transition: color .25s;
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+
+.btn-primary {
+  padding: 9px 22px;
+  background: var(--acc-purple);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: opacity .2s, background .25s;
+  &:hover { opacity: .85; }
+  &:active { transform: scale(.98); }
+}
+
+.btn-secondary {
+  padding: 9px 22px;
+  background: transparent;
+  border: 0.5px solid var(--border2);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text2);
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: border-color .2s, color .2s;
+  &:hover { border-color: var(--acc-purple); color: var(--text1); }
+}
+
+// ─── Section label ───────────────────────────────────────────────────────────
+.sec-label {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem .8rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text3);
+  transition: color .25s;
+}
+
+// ─── Module Cards ─────────────────────────────────────────────────────────────
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  animation: fadeUp .6s ease .1s both;
+}
+
+.module-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: border-color .2s, transform .15s, background .25s;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+  }
+
+  &:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+    .card-arrow { opacity: 1; }
+  }
+
+  &.card-b::before { background: #7c6fd6; }
+  &.card-n::before { background: #4a8abf; }
+  &.card-p::before { background: #d97706; }
+
+  .card-id {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: .1em;
+    margin-bottom: 1rem;
+    transition: color .25s;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    transition: background .25s;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke-width: 1.5;
+    }
+  }
+
+  &.card-b .card-icon { background: var(--icon-purple-bg); svg { stroke: var(--acc-purple); } }
+  &.card-n .card-icon { background: var(--icon-blue-bg);   svg { stroke: var(--acc-blue); } }
+  &.card-p .card-icon { background: var(--icon-amber-bg);  svg { stroke: var(--acc-amber); } }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text1);
+    margin-bottom: .45rem;
+    transition: color .25s;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.65;
+    font-weight: 300;
+    transition: color .25s;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 400;
+    transition: background .25s, color .25s;
+  }
+
+  &.card-b .tag { background: var(--tag-purple-bg); color: var(--tag-purple-txt); }
+  &.card-n .tag { background: var(--tag-blue-bg);   color: var(--tag-blue-txt); }
+  &.card-p .tag { background: var(--tag-amber-bg);  color: var(--tag-amber-txt); }
+
+  .card-arrow {
+    position: absolute;
+    top: 1.4rem; right: 1.4rem;
+    font-size: 13px;
+    color: var(--text3);
+    opacity: 0;
+    transition: opacity .2s;
+  }
+}
+
+// ─── Metrics ─────────────────────────────────────────────────────────────────
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  max-width: 960px;
+  margin: 12px auto 0;
+  padding: 0 2rem;
+  animation: fadeUp .6s ease .2s both;
+
+  .metric {
+    background: var(--metric-bg);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    transition: background .25s;
+
+    .metric-value {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text1);
+      letter-spacing: -1px;
+      transition: color .25s;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 3px;
+      transition: color .25s;
+    }
+  }
+}
+
+// ─── Pipeline ────────────────────────────────────────────────────────────────
+.pipeline-wrap {
+  max-width: 960px;
+  margin: 1.5rem auto 0;
+  padding: 0 2rem;
+  animation: fadeUp .6s ease .3s both;
+
+  .pipeline-track {
+    display: flex;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--pipe-bg);
+    transition: background .25s, border-color .25s;
+  }
+
+  .pipe-step {
+    flex: 1;
+    padding: .9rem 1rem;
+    border-right: 0.5px solid var(--border);
+    transition: border-color .25s;
+
+    &:last-child { border-right: none; }
+
+    .pipe-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      color: var(--text3);
+      margin-bottom: .25rem;
+      letter-spacing: .1em;
+      transition: color .25s;
+    }
+
+    .pipe-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text1);
+      transition: color .25s;
+    }
+
+    .pipe-sub {
+      font-size: 10px;
+      color: var(--text3);
+      margin-top: 2px;
+      transition: color .25s;
+    }
+  }
+}
+
+// ─── Footer ──────────────────────────────────────────────────────────────────
+.footer {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 1.2rem 2rem 2.5rem;
+  border-top: 0.5px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: border-color .25s;
+
+  .footer-left, .footer-right {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    transition: color .25s;
+  }
+}
+
+// ─── Animations ──────────────────────────────────────────────────────────────
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

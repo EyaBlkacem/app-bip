@@ -1,0 +1,111 @@
+<div class="app" [class.dark]="theme.isDark()">
+
+  <!-- ── NAVBAR ─────────────────────────────────────── -->
+  <nav class="nav">
+    <div class="nav-left">
+      <span class="brand">BD-DETECT</span>
+      <div class="brand-sep"></div>
+      <span class="brand-sub">Bipolar Disorder Detection</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Accueil</a></li>
+      <li><a href="#">Modules</a></li>
+      <li><a href="#">Dataset</a></li>
+      <li><a href="#">Résultats</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <button class="toggle-btn" (click)="theme.toggle()">
+        <!-- Sun icon (dark mode active) -->
+        <svg *ngIf="theme.isDark()" class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <!-- Moon icon (light mode active) -->
+        <svg *ngIf="!theme.isDark()" class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>{{ theme.isDark() ? 'Mode clair' : 'Mode sombre' }}</span>
+      </button>
+      <button class="btn-nav" (click)="newSession()">+ Nouvelle analyse</button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ───────────────────────────────────────── -->
+  <div class="hero">
+    <div class="eyebrow">
+      <div class="eyebrow-bar"></div>
+      <span class="eyebrow-txt">Multimodal ML Framework</span>
+    </div>
+    <h1 class="hero-h1">
+      Détection du <em>Trouble Bipolaire</em><br>par données hétérogènes
+    </h1>
+    <p class="hero-desc">
+      Intégration de sources de données cliniques et comportementales —
+      <strong>expressions faciales, imagerie IRM et signaux physiologiques</strong> —
+      pour améliorer la précision et la robustesse de la prédiction du trouble bipolaire.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" (click)="newSession()">Lancer une analyse</button>
+      <button class="btn-secondary">Voir le pipeline ML</button>
+    </div>
+  </div>
+
+  <!-- ── SECTION LABEL ──────────────────────────────── -->
+  <div class="sec-label">Modules d'analyse — données multimodales</div>
+
+  <!-- ── MODULE CARDS ───────────────────────────────── -->
+  <div class="cards-grid">
+    <div
+      *ngFor="let mod of modules"
+      class="module-card"
+      [ngClass]="mod.colorClass"
+      (click)="goToModule(mod.slug)"
+    >
+      <div class="card-id">{{ mod.id }}</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" [innerHTML]="mod.iconPath"></svg>
+      </div>
+      <div class="card-title">{{ mod.title }}</div>
+      <div class="card-desc">{{ mod.description }}</div>
+      <div class="card-tags">
+        <span class="tag" *ngFor="let tag of mod.tags">{{ tag }}</span>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- ── METRICS ────────────────────────────────────── -->
+  <div class="metrics-grid">
+    <div class="metric" *ngFor="let m of metrics">
+      <div class="metric-value">{{ m.value }}</div>
+      <div class="metric-label">{{ m.label }}</div>
+    </div>
+  </div>
+
+  <!-- ── ML PIPELINE ────────────────────────────────── -->
+  <div class="pipeline-wrap">
+    <div class="pipeline-track">
+      <div class="pipe-step" *ngFor="let step of pipelineSteps">
+        <div class="pipe-num">{{ step.num }}</div>
+        <div class="pipe-name">{{ step.name }}</div>
+        <div class="pipe-sub">{{ step.sub }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────── -->
+  <div class="footer">
+    <span class="footer-left">BD-DETECT v1.0 — Framework multimodal</span>
+    <span class="footer-right">Chercheurs &amp; Cliniciens</span>
+  </div>
+
+</div>
